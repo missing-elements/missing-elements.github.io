@@ -16,6 +16,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/pdfjs-viewer/docs.js");
   // The docs run the exact package version they describe, served from this site.
   eleventyConfig.addPassthroughCopy({ "node_modules/@missing-elements/pdfjs-viewer/dist": "pdfjs-viewer/vendor" });
+  // The play page a chat app's card frames, built and tested in h5p-mcp-app, with its own player and libraries.
+  eleventyConfig.addPassthroughCopy({ "node_modules/@missing-elements/h5p-mcp-app/dist/play": "h5p/play" });
 
   // A page with a Content-Security-Policy (`csp` in its front matter, written first in <head> by
   // base.njk, and holding no double quote) allows its inline scripts by hash, as they are written:
