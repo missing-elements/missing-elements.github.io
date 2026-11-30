@@ -42,8 +42,8 @@ importers:
         specifier: 0.2.1
         version: 0.2.1(@missing-elements/h5p-runtime@1.0.2)
       '@missing-elements/h5p-offline-player':
-        specifier: 1.7.1
-        version: 1.7.1(@missing-elements/h5p-runtime@1.0.2)
+        specifier: 1.7.2
+        version: 1.7.2(@missing-elements/h5p-runtime@1.0.2)
       '@missing-elements/h5p-runtime':
         specifier: 1.0.2
         version: 1.0.2
@@ -198,6 +198,15 @@ packages:
 
   '@missing-elements/h5p-offline-player@1.7.1':
     resolution: {integrity: sha512-ciXuANWWLDTmFx+dBTAwpoe1hEokyQvll3pNfhtmo2DN3aT1gcnojdUyQrZnnLHrkqIumo8cXxZQmFNqnsIbVg==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@missing-elements/h5p-runtime': ^1.0.0
+    peerDependenciesMeta:
+      '@missing-elements/h5p-runtime':
+        optional: true
+
+  '@missing-elements/h5p-offline-player@1.7.2':
+    resolution: {integrity: sha512-lmoKiT0k/gIxU1IbBydQzicUEO00j7BdbohNZ65UjN7icJZ3iU7d1q/7oW5FqCak31NNnGiaR+ybp4UKzM+RyQ==}
     engines: {node: '>=20'}
     peerDependencies:
       '@missing-elements/h5p-runtime': ^1.0.0
@@ -1364,11 +1373,17 @@ snapshots:
     optionalDependencies:
       '@missing-elements/h5p-runtime': 1.0.2
 
+  '@missing-elements/h5p-offline-player@1.7.2(@missing-elements/h5p-runtime@1.0.2)':
+    dependencies:
+      '@zip.js/zip.js': 2.25.0
+    optionalDependencies:
+      '@missing-elements/h5p-runtime': 1.0.2
+
   '@missing-elements/h5p-runtime@1.0.2': {}
 
   '@missing-elements/h5p-verify@1.7.1':
     dependencies:
-      '@missing-elements/h5p-offline-player': 1.7.1(@missing-elements/h5p-runtime@1.0.2)
+      '@missing-elements/h5p-offline-player': 1.7.2(@missing-elements/h5p-runtime@1.0.2)
       '@missing-elements/h5p-runtime': 1.0.2
       playwright-core: 1.65.1
 
