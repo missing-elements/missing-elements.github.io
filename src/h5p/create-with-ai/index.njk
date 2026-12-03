@@ -107,6 +107,21 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
         it attached again.
       </li>
     </ul>
+    {#- The connector is a way round the skill, not a case of it (the owner, 2026-12-03): a chat
+        with it needs no zip, and a reply with no player still gives the source, as step 4 says.
+        The address is EmbedMy Lesson's, a server run from this project's packages; anyone may
+        run their own with @missing-elements/h5p-mcp-app. Seen: its card played in ChatGPT,
+        Claude and Grok; Gemini's free web app added it, and its call failed there (2026-12-03). -#}
+    <p>
+      <strong>If your chat takes connectors</strong> (MCP servers, which some chats call apps),
+      it needs no skill. Add <code>https://mcp.embed-my.org/mcp</code> in its settings, once, and
+      ask: the reply plays the activity and offers its <code>.h5p</code> file. That server is
+      EmbedMy Lesson, built from this project's
+      <a href="https://github.com/missing-elements/h5p-toolkit/tree/main/packages/mcp-app">open-source package</a>,
+      with no sign-in; its <a href="https://embed-my.org/privacy/">privacy page</a> says what it
+      sees. A reply that shows no player gives you the activity's source instead, as
+      <a href="#file-heading">step 4</a> says.
+    </p>
     <p>
       The zips hold h5p-author {{ skill.version }}, the release the build page runs: text files and
       nothing that runs, which you can read
@@ -162,7 +177,8 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     </p>
     <ul>
       <li>the <code>.h5p</code> file itself, where the chat's code runs Node.js and gets the build tool: it downloads the tool, or takes it from <a href="#archive">the build archive</a>, below;</li>
-      <li>or its source, as a file or a block of JSON, where the chat runs no code, or its code cannot get the tool: open or paste it <a href="/h5p/build/#build-it">on the build page</a> and choose Build.</li>
+      <li>or its source, as a file or a block of JSON, where the chat runs no code, or its code cannot get the tool: open or paste it <a href="/h5p/build/#build-it">on the build page</a> and choose Build;</li>
+      <li>or, with the connector, the activity playing in the chat's reply, which saves the <code>.h5p</code> file from there.</li>
     </ul>
     <p>
       From the source, the build page builds it in your browser, plays it, and saves the file
