@@ -113,8 +113,8 @@ function typeFiles(): Plugin {
  * pinned build refuses stops the site's build, with its problems.
  *
  * It is built here and not in the visitor's browser because the player reads a package from its
- * address in ranges: of this one's 4.9 MB it takes the ten libraries that play, where a build in
- * the page would fetch every part.
+ * address in ranges, its content alone, with the libraries from the page's own pack, where a build
+ * in the page would first fetch the parts it needs.
  */
 function sample(): Plugin {
   const source = new URL('./src/h5p/build/sample.json', import.meta.url)
