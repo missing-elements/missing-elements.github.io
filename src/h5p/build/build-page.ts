@@ -5,7 +5,7 @@ import { pack } from '@missing-elements/h5p-libraries'
 import { runtime } from '@missing-elements/h5p-runtime'
 import { baseName, compactSource, forTheChat, fragmentFromSource, kindOf, linksSource, matchFiles, namedFiles, packageName, parseSource, sized, sourceFromFragment, typesNamed, type Problem, type TypeFile } from './build-source'
 import type { SourceEditor } from './editor'
-import { formatSource, jsonProblem, place, type Target } from './json-scan'
+import { formatSource, jsonProblem, place, type Target, wholeSource } from './json-scan'
 
 /**
  * The build page, `/h5p/build/`: a source an AI chat wrote with the h5p-author skill becomes a
@@ -439,11 +439,11 @@ function setSource(text: string): void {
 }
 
 // Where the editor has not loaded, a source pasted whole is laid out here, as the editor does it,
-// and a paste over the sample as the page put it replaces it whole.
+// and a paste over the sample as the page put it, or of a whole source, replaces the box's text.
 sourceField.addEventListener('paste', (event) => {
   const text = event.clipboardData?.getData('text/plain')
   if (!text) return
-  const replaced = sampleUntouched()
+  const replaced = sampleUntouched() || wholeSource(text)
   if (!replaced && (sourceField.selectionStart !== 0 || sourceField.selectionEnd !== sourceField.value.length)) return
   const insert = formatSource(text) ?? (replaced ? text : null)
   if (insert === null) return

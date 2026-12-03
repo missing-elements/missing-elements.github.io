@@ -6,7 +6,7 @@ import { type Diagnostic, linter, lintGutter, setDiagnostics } from '@codemirror
 import { EditorState } from '@codemirror/state'
 import { drawSelection, EditorView, highlightActiveLine, highlightActiveLineGutter, keymap, lineNumbers, placeholder } from '@codemirror/view'
 import { tags } from '@lezer/highlight'
-import { formatSource, jsonProblem, place, type Target } from './json-scan'
+import { formatSource, jsonProblem, place, type Target, wholeSource } from './json-scan'
 
 /**
  * The editor of the build page's source, `/h5p/build/`, in place of its textarea: JSON in colours,
@@ -93,7 +93,8 @@ const typeOverSelection = EditorView.domEventHandlers({
  * A source pasted whole, into an empty editor or over all of its text, goes in laid out, and out of
  * the code fence a chat put it in, so that the page needs no button for it. A paste into the text,
  * or of text that is not JSON, goes in as it is. Where the text is one the page put there to be
- * pasted over (`over`), a paste anywhere in it replaces all of it, laid out where it is JSON.
+ * pasted over (`over`), or the paste is a whole source (`wholeSource`), a paste anywhere in it
+ * replaces all of it, laid out where it is JSON; undo brings the old text back.
  */
 function pasteLaidOut(over: () => boolean) {
   return EditorView.domEventHandlers({
@@ -101,7 +102,7 @@ function pasteLaidOut(over: () => boolean) {
       const text = event.clipboardData?.getData('text/plain')
       if (!text) return false
       const { from, to } = view.state.selection.main
-      const replaced = over()
+      const replaced = over() || wholeSource(text)
       if (!replaced && (from !== 0 || to !== view.state.doc.length)) return false
       const insert = formatSource(text) ?? (replaced ? text : null)
       if (insert === null) return false

@@ -326,6 +326,18 @@ export function formatSource(text: string): string | null {
   return JSON.stringify(JSON.parse(unfence(text).text), null, 2)
 }
 
+/**
+ * Whether the text is a whole source, an H5P content type's `type` and a `title` at its top, which
+ * a paste puts in place of what the box holds: pasted into an old source, it would break both.
+ */
+export function wholeSource(text: string): boolean {
+  if (!text.trim() || jsonProblem(text)) return false
+  const read: unknown = JSON.parse(unfence(text).text)
+  if (!read || typeof read !== 'object' || Array.isArray(read)) return false
+  const { type, title } = read as { type?: unknown; title?: unknown }
+  return typeof type === 'string' && /^H5P\./.test(type) && typeof title === 'string'
+}
+
 /** Where to take the person to in a source: an offset, or what a problem's path points at. */
 export type Target = { at: number } | { path: string }
 
