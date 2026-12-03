@@ -34,19 +34,19 @@ importers:
         version: 1.2.5
       '@missing-elements/h5p-author':
         specifier: 1.4.0
-        version: 1.4.0(@missing-elements/h5p-runtime@1.0.3)
+        version: 1.4.0(@missing-elements/h5p-runtime@1.0.4)
       '@missing-elements/h5p-libraries':
         specifier: 1.1.2
         version: 1.1.2
       '@missing-elements/h5p-mcp-app':
-        specifier: 0.3.0
-        version: 0.3.0(@missing-elements/h5p-runtime@1.0.3)
+        specifier: 0.3.1
+        version: 0.3.1(@missing-elements/h5p-runtime@1.0.4)
       '@missing-elements/h5p-offline-player':
         specifier: 2.0.0
-        version: 2.0.0(@missing-elements/h5p-runtime@1.0.3)
+        version: 2.0.0(@missing-elements/h5p-runtime@1.0.4)
       '@missing-elements/h5p-runtime':
-        specifier: 1.0.3
-        version: 1.0.3
+        specifier: 1.0.4
+        version: 1.0.4
       '@missing-elements/pdfjs-viewer':
         specifier: 4.6.1
         version: 4.6.1
@@ -170,8 +170,8 @@ packages:
     resolution: {integrity: sha512-xbdSexAyD4Hnmrr2dusYol29Ri9KheheYNmxfcCz5REw/dyfYC54X/LL1+Brcw6eeui/Y8cDmR67BPRDhDCQbQ==}
     engines: {node: '>=20'}
 
-  '@missing-elements/h5p-mcp-app@0.3.0':
-    resolution: {integrity: sha512-3O8HM1NMtjhQCWkGkC6lTk+Qmop7l9VjkyJKQP7L+KC6wzfMUxcDWCgYrNqGoFmH7VCW3zg0tPiH2ZE4LkRW0w==}
+  '@missing-elements/h5p-mcp-app@0.3.1':
+    resolution: {integrity: sha512-uAfPuCj5yZDlLIhtb3FSRPZ2+h04thNWYHZXTXL4/NHJOeh+WhfLJpn9uuPgN1ceidZlZghEC72XpAQvEwVUZQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -194,8 +194,8 @@ packages:
       '@missing-elements/h5p-runtime':
         optional: true
 
-  '@missing-elements/h5p-runtime@1.0.3':
-    resolution: {integrity: sha512-gxITf+Ntt9U8LKcy/98YrvYqqnCvnI+XhXadgTcA5uNHAhmhWIzClothUKQIzCa0gK12BZwKFS976KSMZO360g==}
+  '@missing-elements/h5p-runtime@1.0.4':
+    resolution: {integrity: sha512-r/VFYTUtXCwnaf3Gh8tpVb36stbMCWLk7ga842qvUsv7Ej9ns0koovtkjyI4suEfztOikH1CVhFEDvGFM/QtpA==}
     engines: {node: '>=20'}
 
   '@missing-elements/h5p-verify@2.0.0':
@@ -1300,11 +1300,11 @@ snapshots:
 
   '@marijn/find-cluster-break@1.0.4': {}
 
-  '@missing-elements/h5p-author@1.4.0(@missing-elements/h5p-runtime@1.0.3)':
+  '@missing-elements/h5p-author@1.4.0(@missing-elements/h5p-runtime@1.0.4)':
     dependencies:
       '@missing-elements/h5p-libraries': 1.1.2
       '@missing-elements/h5p-normalize': 1.5.1
-      '@missing-elements/h5p-offline-player': 2.0.0(@missing-elements/h5p-runtime@1.0.3)
+      '@missing-elements/h5p-offline-player': 2.0.0(@missing-elements/h5p-runtime@1.0.4)
       '@zip.js/zip.js': 2.25.1
       zod: 4.6.7
     transitivePeerDependencies:
@@ -1312,18 +1312,18 @@ snapshots:
 
   '@missing-elements/h5p-libraries@1.1.2': {}
 
-  '@missing-elements/h5p-mcp-app@0.3.0(@missing-elements/h5p-runtime@1.0.3)':
+  '@missing-elements/h5p-mcp-app@0.3.1(@missing-elements/h5p-runtime@1.0.4)':
     dependencies:
-      '@missing-elements/h5p-author': 1.4.0(@missing-elements/h5p-runtime@1.0.3)
-      '@missing-elements/h5p-mcp': 0.12.0(@missing-elements/h5p-runtime@1.0.3)
+      '@missing-elements/h5p-author': 1.4.0(@missing-elements/h5p-runtime@1.0.4)
+      '@missing-elements/h5p-mcp': 0.12.0(@missing-elements/h5p-runtime@1.0.4)
       '@modelcontextprotocol/server': 2.4.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
 
-  '@missing-elements/h5p-mcp@0.12.0(@missing-elements/h5p-runtime@1.0.3)':
+  '@missing-elements/h5p-mcp@0.12.0(@missing-elements/h5p-runtime@1.0.4)':
     dependencies:
-      '@missing-elements/h5p-author': 1.4.0(@missing-elements/h5p-runtime@1.0.3)
+      '@missing-elements/h5p-author': 1.4.0(@missing-elements/h5p-runtime@1.0.4)
       '@missing-elements/h5p-verify': 2.0.0
       '@modelcontextprotocol/server': 2.4.0
       zod: 4.6.7
@@ -1334,18 +1334,18 @@ snapshots:
     dependencies:
       '@zip.js/zip.js': 2.25.1
 
-  '@missing-elements/h5p-offline-player@2.0.0(@missing-elements/h5p-runtime@1.0.3)':
+  '@missing-elements/h5p-offline-player@2.0.0(@missing-elements/h5p-runtime@1.0.4)':
     dependencies:
       '@zip.js/zip.js': 2.25.1
     optionalDependencies:
-      '@missing-elements/h5p-runtime': 1.0.3
+      '@missing-elements/h5p-runtime': 1.0.4
 
-  '@missing-elements/h5p-runtime@1.0.3': {}
+  '@missing-elements/h5p-runtime@1.0.4': {}
 
   '@missing-elements/h5p-verify@2.0.0':
     dependencies:
-      '@missing-elements/h5p-offline-player': 2.0.0(@missing-elements/h5p-runtime@1.0.3)
-      '@missing-elements/h5p-runtime': 1.0.3
+      '@missing-elements/h5p-offline-player': 2.0.0(@missing-elements/h5p-runtime@1.0.4)
+      '@missing-elements/h5p-runtime': 1.0.4
       playwright-core: 1.65.1
 
   '@missing-elements/pdfjs-viewer@4.6.1':
