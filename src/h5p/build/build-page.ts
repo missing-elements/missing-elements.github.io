@@ -1,6 +1,7 @@
 import '@missing-elements/h5p-offline-player'
 import { buildPackage, openPack, SourceError } from '@missing-elements/h5p-author/browser'
 import { pack as installPack } from '@missing-elements/h5p-libraries/install'
+import { pack } from '@missing-elements/h5p-libraries'
 import { runtime } from '@missing-elements/h5p-runtime'
 import { baseName, compactSource, forTheChat, fragmentFromSource, kindOf, linksSource, matchFiles, namedFiles, packageName, parseSource, sized, sourceFromFragment, typesNamed, type Problem, type TypeFile } from './build-source'
 import type { SourceEditor } from './editor'
@@ -71,6 +72,9 @@ const sampleSourceResult = $('sample-source-result')
 
 player.runtime = runtime
 sample.runtime = runtime
+// Untrusted, as every package plays, with its libraries from this page's own copy of the pack.
+player.pack = pack
+sample.pack = pack
 
 /**
  * The sample a visitor with no source is shown, and its source: `sample.json` beside this file,
