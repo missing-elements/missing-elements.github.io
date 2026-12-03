@@ -51,8 +51,8 @@ importers:
         specifier: 4.6.1
         version: 4.6.1
       '@zip.js/zip.js':
-        specifier: 2.25.0
-        version: 2.25.0
+        specifier: 2.25.1
+        version: 2.25.1
     devDependencies:
       '@11ty/eleventy':
         specifier: 3.1.8
@@ -520,8 +520,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@zip.js/zip.js@2.25.0':
-    resolution: {integrity: sha512-oNRqUuU1XFu6G5d7Z0jufJ9dS9WteO0xiU/PNxsUrb4itZCsSbn191jpJzU00Gmc6S680X3DPZeF5EV4zAEMAg==}
+  '@zip.js/zip.js@2.25.1':
+    resolution: {integrity: sha512-/ZRBU5LNmnmj/4SGnvSmYe5UMavqeOg4MvfoMhAr0CRQGpRITwOJ8QD+9ppCIEkuzXJVDz0pIc8ZHCXoKCio1Q==}
     engines: {bun: '>=0.7.0', deno: '>=1.0.0', node: '>=18.0.0'}
 
   a-sync-waterfall@1.0.1:
@@ -1294,7 +1294,7 @@ snapshots:
       '@missing-elements/h5p-libraries': 1.1.1
       '@missing-elements/h5p-normalize': 1.5.1
       '@missing-elements/h5p-offline-player': 1.7.2(@missing-elements/h5p-runtime@1.0.2)
-      '@zip.js/zip.js': 2.25.0
+      '@zip.js/zip.js': 2.25.1
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1323,11 +1323,11 @@ snapshots:
 
   '@missing-elements/h5p-normalize@1.5.1':
     dependencies:
-      '@zip.js/zip.js': 2.25.0
+      '@zip.js/zip.js': 2.25.1
 
   '@missing-elements/h5p-offline-player@1.7.2(@missing-elements/h5p-runtime@1.0.2)':
     dependencies:
-      '@zip.js/zip.js': 2.25.0
+      '@zip.js/zip.js': 2.25.1
     optionalDependencies:
       '@missing-elements/h5p-runtime': 1.0.2
 
@@ -1527,7 +1527,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@zip.js/zip.js@2.25.0': {}
+  '@zip.js/zip.js@2.25.1': {}
 
   a-sync-waterfall@1.0.1: {}
 
