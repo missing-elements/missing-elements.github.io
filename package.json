@@ -34,6 +34,6 @@
     "@missing-elements/h5p-offline-player": "1.7.2",
     "@missing-elements/h5p-runtime": "1.0.2",
     "@missing-elements/pdfjs-viewer": "4.6.1",
-    "@zip.js/zip.js": "2.25.0"
+    "@zip.js/zip.js": "2.25.1"
   }
 }
