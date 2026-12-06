@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync } from 'node:fs'
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,17 +9,13 @@ import { Uint8ArrayReader, Uint8ArrayWriter, ZipWriter } from '@zip.js/zip.js'
 import { defineConfig, type Plugin } from 'vite'
 
 /*
- * The site's H5P part, `/h5p/`, which Vite builds into `_site/` once Eleventy has written the pages
- * there (`pnpm build`):
+ * The site's H5P part, `/h5p/`, which Vite writes into `_site/` once Eleventy has written the pages
+ * there (`pnpm build`). The play page and the build page's script, with the player, runtime and
+ * library pack in `/h5p/assets/` and the skill's type files in `/h5p/build/types/`, are
+ * h5p-mcp-app's, which Eleventy copies (eleventy.config.js). Vite writes the rest:
  *
- * - `/h5p/build/build-page.js`, the build page's script, which `src/h5p/build/index.njk` loads. The
- *   player, its runtime and the library pack name their files relative to their own modules, and
- *   Vite emits them into `/h5p/assets/` with everything else. The player's Service Worker lands
- *   there too, so its scope is `/h5p/assets/h5p/`: no other page of the site is under it.
- * - `/h5p/build/types/`, the h5p-author skill's type files, which the page copies for the chat
- *   with a source's problems (see `typeFiles()`).
- * - `/h5p/build/sample.h5p` and `sample.json`, the sample the page plays where it is opened with no
- *   source, and its source (see `sample()`).
+ * - `/h5p/build/sample.h5p`, the sample the page plays where it is opened with no source, built
+ *   from the package's `sample.json` (see `sample()`).
  * - `/h5p/bundles/`, for a chat that reaches no npm registry (see `bundles()`).
  * - `/h5p/skill/h5p-author.zip` and `h5p-author-chatgpt.zip`, the h5p-author skill to install (see
  *   `skillZips()`).
@@ -31,14 +27,9 @@ import { defineConfig, type Plugin } from 'vite'
  * Moved here from embed-my.github.io's `/build` and `/bundles/` (#7).
  */
 
-/** Where the files a package's licence asks to travel with it are emitted, beside them. */
-const ASSETS = 'h5p/assets'
-/** Where the skill's type files are emitted, beside the build page that copies them. */
-const TYPES = 'h5p/build/types'
-
 /**
- * Vite writes into Eleventy's `_site/`, so it cannot empty its output folder: the folders only it
- * writes are emptied instead, before it writes them again.
+ * Vite writes into Eleventy's `_site/`, so it cannot empty its output folder: the folder only it
+ * writes is emptied instead, before it writes it again.
  */
 function emptyOwnFolders(): Plugin {
   let outDir = ''
@@ -49,74 +40,41 @@ function emptyOwnFolders(): Plugin {
       outDir = resolve(config.root, config.build.outDir)
     },
     async buildStart() {
-      for (const folder of [ASSETS, TYPES, 'h5p/bundles']) await rm(join(outDir, folder), { recursive: true, force: true })
+      await rm(join(outDir, 'h5p', 'bundles'), { recursive: true, force: true })
     }
   }
 }
 
 /**
- * The text files that travel with the code: the runtime's licence and notice, which it asks to go
- * with copies of it (GPL-3.0), and the library pack's licence list, which asks the same of its
- * libraries. Vite emits the scripts, fonts and parts as hashed assets and would leave them behind.
+ * Vite bundles nothing here: the build page's script is h5p-mcp-app's. One empty entry keeps the
+ * build, whose plugins write `/h5p/`, and its chunk is dropped before it is written.
  */
-function licenceFiles(): Plugin {
-  const runtime = new URL('./node_modules/@missing-elements/h5p-runtime/dist/', import.meta.url)
-  const libraries = new URL('./node_modules/@missing-elements/h5p-libraries/', import.meta.url)
+function nothingBundled(): Plugin {
+  const id = '\0missing-elements:nothing'
   return {
-    name: 'missing-elements:licence-files',
+    name: 'missing-elements:nothing-bundled',
     apply: 'build',
-    generateBundle() {
-      for (const file of ['LICENSE.txt', 'NOTICE.txt']) {
-        this.emitFile({ type: 'asset', fileName: `${ASSETS}/runtime-${file}`, source: readFileSync(new URL(file, runtime)) })
-      }
-      this.emitFile({ type: 'asset', fileName: `${ASSETS}/libraries-LICENSES.txt`, source: readFileSync(new URL('libraries.txt', libraries)) })
+    resolveId: (source) => (source === 'missing-elements:nothing' ? id : null),
+    load: (loaded) => (loaded === id ? 'export {}' : null),
+    generateBundle(_, bundle) {
+      for (const name of Object.keys(bundle)) delete bundle[name]
     }
   }
 }
 
 /**
- * `/h5p/build/types/`, the h5p-author skill's type files, as the pinned author package carries
- * them since 0.7.0: `<Type>.md`, a content type's notes, an example and its fields, and
- * `index.json`, the author's version and the types there is a file for.
+ * `/h5p/build/sample.h5p`, the sample the build page plays for a visitor who came with no source.
  *
- * A chat in a browser has the skill's text and none of its files, so it guesses how a content type
- * is written, and learns one level's names from each round of problems. The build page copies the
- * files of a source's own type, and of the libraries it names, for the chat along with the
- * source's problems (h5p-toolkit#172). They are the release's, so they describe the fields
- * of the build this page runs.
- */
-function typeFiles(): Plugin {
-  const author = new URL('./node_modules/@missing-elements/h5p-author/', import.meta.url)
-  const folder = new URL('references/types/', author)
-  return {
-    name: 'missing-elements:type-files',
-    apply: 'build',
-    generateBundle() {
-      const names = readdirSync(folder).filter((name) => name.endsWith('.md')).sort()
-      if (!names.length) throw new Error(`@missing-elements/h5p-author has no type files in ${fileURLToPath(folder)}`)
-      for (const name of names) this.emitFile({ type: 'asset', fileName: `${TYPES}/${name}`, source: readFileSync(new URL(name, folder)) })
-      const { version } = JSON.parse(readFileSync(new URL('package.json', author), 'utf8')) as { version: string }
-      const listing = { author: version, types: names.map((name) => name.slice(0, -'.md'.length)) }
-      this.emitFile({ type: 'asset', fileName: `${TYPES}/index.json`, source: `${JSON.stringify(listing, null, 2)}\n` })
-    }
-  }
-}
-
-/**
- * `/h5p/build/sample.h5p`, the sample the build page plays for a visitor who came with no source,
- * and `/h5p/build/sample.json`, its source, which the page puts in its editor when asked.
- *
- * The source is `src/h5p/build/sample.json`, written as the h5p-author skill has a chat write one.
- * The package is built from it here by the pinned author package, as the command builds it, so it
- * is what the page itself would build from that source, with the editor libraries an H5P site's
- * upload check asks for: a visitor can download it and try it in their own Moodle. A source the
- * pinned build refuses stops the site's build, with its problems.
+ * Its source is h5p-mcp-app's `build/sample.json`, which the page puts in its editor and Eleventy
+ * copies beside it. The package is built from it here by the pinned author package, as the command
+ * builds it, with the editor libraries an H5P site's upload check asks for: a visitor can download
+ * it and try it in their own Moodle. A source the pinned build refuses stops the site's build.
  *
  * It is built here and not in the visitor's browser, so a visit runs no build: the player reads
  * its content from its address in ranges, with the libraries from the page's own pack.
  */
 function sample(): Plugin {
-  const source = new URL('./src/h5p/build/sample.json', import.meta.url)
+  const source = new URL('./node_modules/@missing-elements/h5p-mcp-app/dist/build/sample.json', import.meta.url)
   let outDir = ''
   return {
     name: 'missing-elements:sample',
@@ -131,7 +89,6 @@ function sample(): Plugin {
       const output = join(folder, 'sample.h5p')
       await rm(output, { force: true })
       await buildPackage(JSON.parse(text), output)
-      await writeFile(join(folder, 'sample.json'), text)
     }
   }
 }
@@ -365,17 +322,10 @@ export default defineConfig({
   // A missing file is a 404, as on GitHub Pages, not the home page: `pnpm preview` answers as the
   // site does, where an SPA's fallback would answer every address with a page.
   appType: 'mpa',
-  plugins: [emptyOwnFolders(), licenceFiles(), typeFiles(), sample(), bundles(), skillZips()],
+  plugins: [nothingBundled(), emptyOwnFolders(), sample(), bundles(), skillZips()],
   build: {
     outDir: '_site',
     emptyOutDir: false,
-    assetsDir: ASSETS,
-    // Every package bundled into the page's scripts with its licence (zod, zip.js, CodeMirror and
-    // ours), beside the runtime's and the pack's: MIT and BSD-3-Clause ask it to travel with them.
-    license: { fileName: `${ASSETS}/build-page-LICENSES.txt` },
-    rolldownOptions: {
-      input: { 'build-page': 'src/h5p/build/build-page.ts' },
-      output: { entryFileNames: 'h5p/build/[name].js' }
-    }
+    rolldownOptions: { input: 'missing-elements:nothing' }
   }
 })

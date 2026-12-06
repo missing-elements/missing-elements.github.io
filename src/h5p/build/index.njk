@@ -31,14 +31,15 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' da
     (#source=), gets the build at once. One who came with none gets a landing page: what it makes,
     a sample that plays, how to make their own. What is said to one alone is marked when-linked or
     when-unlinked, and site.css shows it by the class this line puts on <html> before the page
-    paints; build-page.ts keeps the class in step with the address from then on. A link whose
-    source cannot be read is a third case, which build-page.ts finds once it has tried: it puts
+    paints; the page's script keeps the class in step with the address from then on. A link whose
+    source cannot be read is a third case, which the script finds once it has tried: it puts
     `unread` on <html>, and what is said of a source the link carried is marked when-read, what is
     said in its place when-unread. -#}
 <script>if (new URLSearchParams(location.hash.slice(1)).has("source")) document.documentElement.classList.add("linked")</script>
 {% include "topbar.njk" %}
 
-{#- The markup build-page.ts wires up, built into /h5p/build/build-page.js by Vite (vite.config.ts). -#}
+{#- The markup the build page's script wires up, by the ids h5p-mcp-app's own build page has:
+    /h5p/build/build-page.js is that package's, which Eleventy copies (eleventy.config.js). -#}
 <main class="build" id="main">
   <section class="hero" aria-labelledby="page-title">
     <div class="wrap hero-grid">
@@ -70,8 +71,8 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' da
           <a href="#source-heading">step 1</a> says how to bring here. Nothing is uploaded.
         </p>
       </div>
-      {#- The sample is /h5p/build/sample.h5p, which Vite builds from sample.json beside this file.
-          build-page.ts gives the player its address only for a visitor who came with no source. -#}
+      {#- The sample is /h5p/build/sample.h5p, which Vite builds from the package's sample.json.
+          The script gives the player its address only for a visitor who came with no source. -#}
       <figure class="sample when-unlinked" id="sample-figure">
         <div class="player-box">
           <p class="sample-note" id="sample-note" role="status"></p>
@@ -103,7 +104,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' da
         <li class="feature">
           <span class="feature-icon icon-browser" aria-hidden="true"></span>
           <h3>Privacy first, no server of ours</h3>
-          <p>Your chat builds the activity in its own sandbox, or this page builds and plays it on your computer: nothing you make is sent to us. Where your source names a picture or a video by web address, the page asks that address's site for it, and YouTube or Vimeo whether the video is there. It is free and <a href="https://github.com/missing-elements/missing-elements.github.io/tree/main/src/h5p/build">open source</a>, and needs no account.</p>
+          <p>Your chat builds the activity in its own sandbox, or this page builds and plays it on your computer: nothing you make is sent to us. Where your source names a picture or a video by web address, the page asks that address's site for it, and YouTube or Vimeo whether the video is there. It is free and <a href="https://github.com/missing-elements/h5p-toolkit/tree/main/packages/mcp-app/build">open source</a>, and needs no account.</p>
         </li>
         <li class="feature">
           <span class="feature-icon icon-school" aria-hidden="true"></span>
@@ -172,7 +173,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' da
         <h3 id="source-heading"><span class="step-marker"><span class="step-number">1</span></span> Source</h3>
         <p class="when-unlinked">The source is your activity as the chat wrote it. The sample's is here to start with: paste yours over it, or open it from a file.</p>
         <p class="when-linked">The source is your activity as the chat wrote it. <span class="when-read">The link carried it here.</span></p>
-        {#- Shown by build-page.ts for a link whose source cannot be read, until a source is here: above
+        {#- Shown by the script for a link whose source cannot be read, until a source is here: above
             the box, where a person who opened the link looks, with each way to bring the source. -#}
         <p class="status" id="link-state" role="status" hidden>
           The source this link carried cannot be read: a chat can get characters wrong when it
@@ -346,9 +347,9 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' da
 {%- set footIssues = site.github ~ "/h5p-toolkit/issues" %}
 {%- set footNote %}
 <p>
-  Built with <a href="https://github.com/missing-elements/h5p-toolkit">h5p-offline-player</a>
-  and <code>@missing-elements/h5p-author</code>, MIT, among
-  <a href="/h5p/assets/build-page-LICENSES.txt">the packages the page bundles</a>. The H5P runtime
+  Built with <a href="https://github.com/missing-elements/h5p-toolkit">h5p-offline-player</a>,
+  <code>@missing-elements/h5p-author</code> and <code>@missing-elements/h5p-mcp-app</code>, MIT, among
+  <a href="/h5p/assets/pages-LICENSES.txt">the packages the page bundles</a>. The H5P runtime
   the player loads is <a href="/h5p/assets/runtime-LICENSE.txt">GPL-3.0</a>.
 </p>
 {%- endset %}

@@ -23,7 +23,6 @@
     "skipLibCheck": true
   },
   "include": [
-    "src/h5p",
     "vite.config.ts"
   ]
 }
