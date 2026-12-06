@@ -20,17 +20,9 @@
     "vite": "8.4.0"
   },
   "dependencies": {
-    "@codemirror/autocomplete": "6.20.4",
-    "@codemirror/commands": "6.11.2",
-    "@codemirror/lang-json": "6.0.2",
-    "@codemirror/language": "6.13.1",
-    "@codemirror/lint": "6.9.8",
-    "@codemirror/state": "6.7.6",
-    "@codemirror/view": "6.44.2",
-    "@lezer/highlight": "1.2.5",
     "@missing-elements/h5p-author": "1.4.1",
     "@missing-elements/h5p-libraries": "1.1.2",
-    "@missing-elements/h5p-mcp-app": "0.4.1",
+    "@missing-elements/h5p-mcp-app": "0.5.0",
     "@missing-elements/h5p-offline-player": "2.0.0",
     "@missing-elements/h5p-runtime": "1.0.4",
     "@missing-elements/pdfjs-viewer": "4.6.1",

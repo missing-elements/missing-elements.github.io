@@ -8,12 +8,13 @@ The site of the [missing-elements](https://github.com/missing-elements) web comp
 | --- | --- | --- |
 | `/` | The project list, the tools (the build page first, with its how-to), and a footer of links | [src/index.njk](src/index.njk); the lists are in [src/_data/site.js](src/_data/site.js) |
 | `/pdfjs-viewer/` | The docs of `<pdfjs-viewer-element>`, with a live preview | [src/pdfjs-viewer/](src/pdfjs-viewer/) |
-| `/h5p/build/` | The build page, for people: what it makes, a sample that plays, and the build of a chat's source into a `.h5p`, in the visitor's browser | [src/h5p/build/](src/h5p/build/) |
+| `/h5p/build/` | The build page, for people: what it makes, a sample that plays, and the build of a chat's source into a `.h5p`, in the visitor's browser. Its script, `build-page.js`, is [h5p-mcp-app](https://github.com/missing-elements/h5p-toolkit/tree/main/packages/mcp-app)'s, with the page's own markup around it | [src/h5p/build/](src/h5p/build/); the script, the sample's source and `types/` from `node_modules/@missing-elements/h5p-mcp-app/dist/build/`, copied by [eleventy.config.js](eleventy.config.js) |
 | `/h5p/play/` | The play page, for a chat app to show in its reply; no page links to it. It is [h5p-mcp-app](https://github.com/missing-elements/h5p-toolkit/tree/main/packages/mcp-app)'s `dist/play/`, copied as the package ships it, and its README says what the page does | `node_modules/@missing-elements/h5p-mcp-app/dist/play/`, copied by [eleventy.config.js](eleventy.config.js) |
+| `/h5p/assets/` | The two pages' scripts, styles, player, runtime and library pack, with their licence lists | `node_modules/@missing-elements/h5p-mcp-app/dist/assets/`, copied by [eleventy.config.js](eleventy.config.js) |
 | `/h5p/create-with-ai/` | The how-to, for people: installing the skill, asking a chat, the prompts to start from, the types, and what to do when something goes wrong | [src/h5p/create-with-ai/](src/h5p/create-with-ai/) |
 | `/h5p/skill/` | The skill as zips to install: `h5p-author.zip`, installed once in a chat's place for skills, or attached to the message in each new chat where it has none, and `h5p-author-chatgpt.zip`, the same skill laid out as a plugin; and a page that lists them and the bundles' addresses, each in full, which no page links to | [src/h5p/skill/](src/h5p/skill/); the zips written by [vite.config.ts](vite.config.ts) |
 | `/h5p/bundles/` | The skill's build tool and a library bundle per content type, for a chat that runs Node but cannot reach npm; and `h5p-author-build.tar.gz`, the tool and every library in one archive, for a person to attach to a chat whose code can download nothing | written by [vite.config.ts](vite.config.ts) |
-| `/h5p/build/types/` | The skill's type files, which the build page copies for the chat | written by [vite.config.ts](vite.config.ts) |
+| `/h5p/build/types/` | The skill's type files, which the build page copies for the chat | h5p-mcp-app's, copied by [eleventy.config.js](eleventy.config.js) |
 | `/privacy/`, `/terms/`, `/support/` | The privacy policy, the terms of use and the support page of the site. The contact and the date the policy and terms last changed are in [src/_data/site.js](src/_data/site.js). Not legal advice | [src/privacy/](src/privacy/), [src/terms/](src/terms/), [src/support/](src/support/) |
 
 The pages go by what a chat has, not by its name (the owner, 2026-11-20): what one chat does changes within weeks, so no page says what a product does or lacks, and the chats in their titles are examples. What was seen is kept here and in the pages' comments, with its date.
@@ -33,7 +34,7 @@ pnpm build      # type-checks, then Eleventy writes _site/, then Vite writes /h5
 pnpm preview    # serves _site/ as GitHub Pages does, http://localhost:4173
 ```
 
-`pnpm dev` shows the pages as Eleventy writes them: the build page's script and its sample are there only after a `pnpm build`.
+`pnpm dev` shows the pages as Eleventy writes them, the build page's script with them: its sample is there only after a `pnpm build`.
 
 ## How it is built and deployed
 

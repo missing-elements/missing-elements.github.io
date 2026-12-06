@@ -66,7 +66,7 @@ export default {
       links: [
         { text: "Open", href: "/h5p/build/" },
         { text: "How-to", href: "/h5p/create-with-ai/" },
-        { text: "GitHub", href: "https://github.com/missing-elements/missing-elements.github.io/tree/main/src/h5p/build" },
+        { text: "GitHub", href: "https://github.com/missing-elements/h5p-toolkit/tree/main/packages/mcp-app/build" },
       ],
     },
     {

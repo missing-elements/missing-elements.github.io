@@ -1,24 +1,26 @@
-/* Paper & Ink palette, shared with the viewer's default theme. */
+/* The demo's colours (h5p-toolkit's player page.css), so the site, the build and play pages and the
+   demo look as one. The PDF viewer keeps its own default theme, Paper & Ink. */
 :root {
   color-scheme: light dark;
-  --bg: #f9f7f4;
-  --surface: #f2efea;
+  --bg: #ffffff;
+  --surface: #f6f8fa;
   --raised: #ffffff;
-  --border: #d8d3cc;
-  --text: #1c1c1c;
-  --muted: #5f5b55;
-  --accent: #2f6db0;
-  --focus: #2f6db0;
-  --control: #8a847b;
-  --tint: rgb(74 144 217 / 14%);
-  --live: #2e6b45;
+  --border: #c9d0d9;
+  --text: #15171c;
+  --muted: #5b6370;
+  /* The demo's blue a shade darker, so a link on --surface keeps 4.5:1. */
+  --accent: #2d69ed;
+  --focus: #2d69ed;
+  --control: #7a8494;
+  --tint: rgb(47 109 246 / 12%);
+  --live: #1d7a42;
   --load: #8a5a00;
-  --t-comment: #6b655d;
-  --t-tag: #9c3d2e;
+  --t-comment: #5b6370;
+  --t-tag: #b4232a;
   --t-attr: #8a5a00;
-  --t-string: #2e6b45;
+  --t-string: #1d7a42;
   --t-keyword: #7f3f86;
-  --t-function: #2f6db0;
+  --t-function: #2d69ed;
   --t-number: #a1452a;
 
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -32,49 +34,49 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not(:has(meta[name="color-scheme"][content="light"])) {
-    --bg: #1b1a18;
-    --surface: #242220;
-    --raised: #26231f;
-    --border: #3a3630;
-    --text: #f2eee8;
-    --muted: #a8a197;
-    --accent: #7db0e4;
-    --focus: #7db0e4;
-    --control: #7d766b;
-    --tint: rgb(125 176 228 / 18%);
-    --live: #8fcf9f;
-    --load: #e0b46a;
-    --t-comment: #a39c91;
-    --t-tag: #e8917f;
-    --t-attr: #e0b46a;
-    --t-string: #9fd19a;
-    --t-keyword: #d6a0dc;
-    --t-function: #7db0e4;
-    --t-number: #e8a07f;
+    --bg: #0f1114;
+    --surface: #171a1f;
+    --raised: #1e2229;
+    --border: #363d47;
+    --text: #e8eaee;
+    --muted: #98a1ae;
+    --accent: #7aa2ff;
+    --focus: #7aa2ff;
+    --control: #6b7482;
+    --tint: rgb(122 162 255 / 18%);
+    --live: #62d094;
+    --load: #f0c060;
+    --t-comment: #8793a7;
+    --t-tag: #ff8f8f;
+    --t-attr: #f2c97d;
+    --t-string: #9ad6a8;
+    --t-keyword: #d0a8ff;
+    --t-function: #8db6ff;
+    --t-number: #f5a97f;
   }
 }
 
 :root:has(meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
-  --bg: #1b1a18;
-  --surface: #242220;
-  --raised: #26231f;
-  --border: #3a3630;
-  --text: #f2eee8;
-  --muted: #a8a197;
-  --accent: #7db0e4;
-  --focus: #7db0e4;
-  --control: #7d766b;
-  --tint: rgb(125 176 228 / 18%);
-  --live: #8fcf9f;
-  --load: #e0b46a;
-  --t-comment: #a39c91;
-  --t-tag: #e8917f;
-  --t-attr: #e0b46a;
-  --t-string: #9fd19a;
-  --t-keyword: #d6a0dc;
-  --t-function: #7db0e4;
-  --t-number: #e8a07f;
+  --bg: #0f1114;
+  --surface: #171a1f;
+  --raised: #1e2229;
+  --border: #363d47;
+  --text: #e8eaee;
+  --muted: #98a1ae;
+  --accent: #7aa2ff;
+  --focus: #7aa2ff;
+  --control: #6b7482;
+  --tint: rgb(122 162 255 / 18%);
+  --live: #62d094;
+  --load: #f0c060;
+  --t-comment: #8793a7;
+  --t-tag: #ff8f8f;
+  --t-attr: #f2c97d;
+  --t-string: #9ad6a8;
+  --t-keyword: #d0a8ff;
+  --t-function: #8db6ff;
+  --t-number: #f5a97f;
 }
 
 :root:has(meta[name="color-scheme"][content="light"]) {
@@ -163,6 +165,8 @@ blockquote > :last-child { margin-bottom: 0; }
 /* A link drawn as a button: its words are not underlined as a link's in text are. */
 a.button { text-decoration: none; }
 .button-primary { border-color: var(--focus); color: var(--accent); font-weight: 600; }
+/* Its blue words on the hover tint fall under 4.5:1 in the light theme: the surface keeps them over it. */
+.button-primary:hover { background: var(--surface); }
 
 /* Code blocks, on the cards' color: it stands out from the page and from a tinted band alike. */
 .code {
@@ -655,7 +659,7 @@ tbody th a:hover code { text-decoration: underline; }
    to the other; the class is on <html> before the page paints (index.njk). */
 .linked .when-unlinked, :root:not(.linked) .when-linked { display: none; }
 /* A link whose source could not be read: what is said of the source it carried gives way to what
-   is said of the link, from when build-page.ts has tried it. */
+   is said of the link, from when the page's script has tried it. */
 .unread .when-read, :root:not(.unread) .when-unread { display: none; }
 
 /* A bar at the top, then bands the width of the window, each holding a column of the page's width. */
@@ -724,7 +728,7 @@ tbody th a:hover code { text-decoration: underline; }
   border-radius: 12px;
   box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 18px 48px -16px rgb(0 0 0 / 28%);
 }
-/* Until the sample's first screen is still (build-page.ts), its box is as tall as that screen and
+/* Until the sample's first screen is still (the page's script), its box is as tall as that screen and
    its border: a course presentation's slide, 16:9 of the width inside the border. The page under
    it does not move as the sample comes, and what the frame is taller by meanwhile is not shown. */
 .sample:not([data-settled]) .player-box { box-sizing: content-box; aspect-ratio: 16 / 9; min-block-size: 0; }

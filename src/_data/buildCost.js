@@ -4,15 +4,16 @@ import { join } from "node:path";
 import { buildPackage } from "@missing-elements/h5p-author";
 
 // What a build saves a chat, for the build page's cost section: measured here, at the site's
-// build, on the page's own sample (src/h5p/build/sample.json) with the pinned author package, so
-// the figures are those of the build the page runs and of the sample it plays.
+// build, on the page's own sample (h5p-mcp-app's build/sample.json) with the pinned author
+// package, so the figures are those of the sample it plays. The page's own build is the one
+// h5p-mcp-app bundles, of the author version its types/index.json names.
 //
 // A chat asked plainly for an H5P activity has to write the two files that are its content,
 // content.json and h5p.json. With the h5p-author skill it writes the source, and the build writes
 // those two from it. Both are counted as JSON on one line, with no layout, and in tokens at four
 // characters a token, the rule design/author.md of h5p-toolkit measures by. Tokens are a
 // model's own, so they are said as "about", to the nearest ten.
-const source = JSON.parse(await readFile("src/h5p/build/sample.json", "utf8"));
+const source = JSON.parse(await readFile("node_modules/@missing-elements/h5p-mcp-app/dist/build/sample.json", "utf8"));
 const work = await mkdtemp(join(tmpdir(), "h5p-build-cost-"));
 let built;
 try {
