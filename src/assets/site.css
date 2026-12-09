@@ -577,6 +577,251 @@ tbody th a:hover code { text-decoration: underline; }
   /* Masked icons paint with their background, which forced colors would turn into Canvas. */
   .button-support::before { forced-color-adjust: none; background: CanvasText; }
 }
+/* Its first screen: the words, and the orbit beside them where both fit and under them where
+   they do not. A label an orbiting link shows past the screen's edge is not scrolled to. */
+.hero-split { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
+@media (width >= 62rem) {
+  .hero-split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+}
+.home .hero { overflow-x: clip; }
+.hero-art { container-type: inline-size; }
+
+/* The orbit: the logo, and round it on two rings what the cards below list, each a link. It is
+   drawn in space by CSS alone, and every length in it is a share of its width.
+
+   A ring is a circle turned to face away: laid back by --tilt (rotateX), then turned on the
+   screen by --turn (rotateZ), so the two rings cross as an atom's do. What orbits is carried
+   round its ring by a turning <li> and turned back by as much, and by the ring's own two
+   rotations undone, so it always faces the visitor. Near ones are drawn larger and over far
+   ones, and the logo hides what passes behind it: the browser sorts them by depth
+   (preserve-3d), which holds while every one of them is parallel to the screen. So the rings'
+   lines, which are not, are drawn in a layer of their own under them, and stay clear of the
+   logo: a line through a chip would cut it where their planes meet.
+
+   Neither opacity nor a filter may be set on what holds the sorted ones (.orbit-space, a ring,
+   an <li>): either flattens it, and the depth is lost. They are set on the links and the lines. */
+.orbit {
+  --size: min(100cqi, 34rem);
+  --chip: clamp(2.5rem, var(--size) * 0.11, 3.5rem);
+  position: relative;
+  inline-size: var(--size);
+  block-size: calc(var(--size) * 0.8);
+  margin-inline: auto;
+  perspective: calc(var(--size) * 2.4);
+}
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  inline-size: 62%;
+  block-size: calc(var(--size) * 0.62);
+  margin: auto;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--tint), transparent);
+}
+/* A ring's radius, how it lies, how long a turn takes and which way: its line's and its list's.
+   --lead is how far into a turn its first link starts, chosen so that at rest, which is all a
+   visitor who asked for less motion sees, no two chips touch and none stands on the logo. */
+.orbit .g1 { --r: calc(var(--size) * 0.25); --tilt: 54deg; --turn: 42deg; --period: 40s; --way: reverse; --lead: 0.1; }
+.orbit .g2 { --r: calc(var(--size) * 0.45); --tilt: 58deg; --turn: -18deg; --period: 70s; --way: normal; --lead: 0.14; }
+.orbit-track, .orbit-ring {
+  position: absolute;
+  inset: 0;
+  inline-size: calc(2 * var(--r));
+  block-size: calc(2 * var(--r));
+  margin: auto;
+  transform: rotateZ(var(--turn)) rotateX(var(--tilt));
+}
+/* The line, and over it a wide one that is not drawn: what the pointer reaches the ring by. */
+.orbit-track { overflow: visible; pointer-events: none; }
+.orbit-track circle { fill: none; vector-effect: non-scaling-stroke; }
+.orbit-reach { stroke: transparent; stroke-width: 1.75rem; pointer-events: stroke; }
+.orbit-line {
+  stroke: color-mix(in oklab, var(--accent) 55%, var(--border));
+  stroke-width: 1.5px;
+  transition: stroke 0.2s, stroke-width 0.2s, opacity 0.2s;
+}
+.orbit-space { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.orbit-core {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: calc(var(--size) * 0.18);
+  block-size: calc(var(--size) * 0.18);
+  margin: auto;
+  padding: calc(var(--size) * 0.032);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--raised);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 14px 36px -12px rgb(0 0 0 / 30%);
+}
+.orbit-ring { padding: 0; list-style: none; transform-style: preserve-3d; }
+/* Where on its ring each starts, a share of a turn: its place among its siblings, counted from
+   both ends (--i before it, --j after), so a ring of any number up to eight is evenly set. Each
+   animation starts that far in, which is also where it rests while it does not run. */
+.orbit-ring > li {
+  --i: 0;
+  --j: 0;
+  --start: calc((var(--i) / (var(--i) + var(--j) + 1) + var(--lead)) * -1 * var(--period));
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: 0;
+  block-size: 0;
+  margin: 0;
+  transform: translateX(var(--r));
+  transform-style: preserve-3d;
+  animation: orbit-round var(--period) linear var(--start) infinite var(--way) paused;
+}
+.orbit-ring > :nth-child(2) { --i: 1; }
+.orbit-ring > :nth-child(3) { --i: 2; }
+.orbit-ring > :nth-child(4) { --i: 3; }
+.orbit-ring > :nth-child(5) { --i: 4; }
+.orbit-ring > :nth-child(6) { --i: 5; }
+.orbit-ring > :nth-child(7) { --i: 6; }
+.orbit-ring > :nth-child(8) { --i: 7; }
+.orbit-ring > :nth-last-child(2) { --j: 1; }
+.orbit-ring > :nth-last-child(3) { --j: 2; }
+.orbit-ring > :nth-last-child(4) { --j: 3; }
+.orbit-ring > :nth-last-child(5) { --j: 4; }
+.orbit-ring > :nth-last-child(6) { --j: 5; }
+.orbit-ring > :nth-last-child(7) { --j: 6; }
+.orbit-ring > :nth-last-child(8) { --j: 7; }
+.orbit-body {
+  position: absolute;
+  inset: calc(var(--chip) / -2) auto auto calc(var(--chip) / -2);
+  inline-size: var(--chip);
+  block-size: var(--chip);
+  border-radius: 50%;
+  text-decoration: none;
+  pointer-events: auto;
+  transform: rotateX(calc(-1 * var(--tilt))) rotateZ(calc(-1 * var(--turn)));
+  animation: orbit-back var(--period) linear var(--start) infinite var(--way) paused;
+  transition: opacity 0.2s;
+}
+/* The chip: a disc in its own colour, one of the code's, with its icon masked as the site's are. */
+.orbit-chip {
+  --hue: var(--accent);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--hue);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%), 0 8px 18px -8px rgb(0 0 0 / 45%);
+  scale: 1;
+  transition: scale 0.2s;
+}
+.orbit-chip.icon-pdf { --hue: var(--t-tag); }
+.orbit-chip.icon-ai { --hue: var(--t-keyword); }
+.orbit-chip.icon-code { --hue: var(--text); }
+.orbit-chip.icon-package { --hue: var(--t-attr); }
+.orbit-chip.icon-install { --hue: var(--t-string); }
+.orbit-chip.icon-terminal { --hue: var(--t-number); }
+.orbit-chip::before { content: ""; inline-size: 48%; block-size: 48%; background: var(--raised); mask: var(--icon) center / contain no-repeat; }
+/* Far ones fade towards the page: a veil of its colour over the chip, thickest at the back. */
+.orbit-chip::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: var(--surface);
+  animation: orbit-far var(--period) linear var(--start) infinite var(--way) paused;
+}
+.orbit-body:is(:hover, :focus-visible) .orbit-chip { scale: 1.14; }
+/* The keyboard's ring goes round the chip, which grows past its link's own box and would hide it. */
+.orbit-body:focus-visible { outline: none; }
+.orbit-body:focus-visible .orbit-chip { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* Its name, shown to the pointer and the keyboard: under a chip on the near half of its ring and
+   over one on the far half, where under it the logo may stand. It leans in from the ring's
+   two ends, towards the logo, so the hero's edge does not cut it. */
+.orbit-label {
+  position: absolute;
+  inset: calc(100% + 0.6rem) auto auto 50%;
+  inline-size: max-content;
+  max-inline-size: 11rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  translate: -50% 0;
+  opacity: 0;
+  pointer-events: none;
+  animation:
+    orbit-label-side var(--period) ease-in-out var(--start) infinite var(--way) paused,
+    orbit-label-flip var(--period) linear var(--start) infinite var(--way) paused;
+  transition: opacity 0.15s;
+}
+.orbit-body:is(:hover, :focus-visible) .orbit-label { opacity: 1; }
+/* A ring under the pointer, or with the keyboard on one of its links, stands out: its line
+   drawn strong, and the other ring's line and links faint. */
+.orbit:has(.g1:hover, .g1 :focus-visible) .g1 .orbit-line,
+.orbit:has(.g2:hover, .g2 :focus-visible) .g2 .orbit-line { stroke: var(--text); stroke-width: 2.5px; }
+.orbit:has(.g1:hover, .g1 :focus-visible) .g2 :is(.orbit-line, .orbit-body),
+.orbit:has(.g2:hover, .g2 :focus-visible) .g1 :is(.orbit-line, .orbit-body) { opacity: 0.3; }
+/* The one control: a checkbox drawn as a round button, which stops the orbit while it is checked.
+   Shown only where the orbit moves. */
+.orbit-pause {
+  position: absolute;
+  inset: auto 0 0 auto;
+  display: none;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--raised);
+  cursor: pointer;
+}
+.orbit-pause:hover { background: var(--tint); }
+.orbit-pause::before {
+  content: "";
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  background: var(--muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 5h4v14h-4zM13.5 5h4v14h-4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.orbit-pause:checked::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E"); }
+/* It rests until told to move: it turns only where motion is not asked to be reduced, and stops
+   under the pointer or the keyboard, so a link is not chased, and while its control is checked. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(:has(a)) {
+    .orbit-pause { display: grid; }
+  }
+  .orbit:not(:has(.orbit-track:hover, .orbit-body:hover, .orbit-body:focus-visible, .orbit-pause:checked)) :is(.orbit-ring > li, .orbit-body, .orbit-label),
+  .orbit:not(:has(.orbit-track:hover, .orbit-body:hover, .orbit-body:focus-visible, .orbit-pause:checked)) .orbit-chip::after { animation-play-state: running; }
+}
+@keyframes orbit-round { to { rotate: 1turn; } }
+@keyframes orbit-back { to { rotate: -1turn; } }
+/* A turn starts at the ring's side: nearest a quarter in, farthest three quarters in. */
+@keyframes orbit-far {
+  0%, 50%, 100% { opacity: 0.16; }
+  25% { opacity: 0; }
+  75% { opacity: 0.38; }
+}
+@keyframes orbit-label-side {
+  0%, 100% { translate: -85% 0; }
+  50% { translate: -15% 0; }
+}
+@keyframes orbit-label-flip {
+  0%, 50% { transform: none; }
+  50.01%, 100% { transform: translateY(calc(-100% - var(--chip) - 1.2rem)); }
+}
+@media (forced-colors: active) {
+  .orbit-line { stroke: CanvasText; }
+  .orbit:has(.g1:hover, .g1 :focus-visible) .g1 .orbit-line,
+  .orbit:has(.g2:hover, .g2 :focus-visible) .g2 .orbit-line { stroke: Highlight; }
+  .orbit-chip { border: 1px solid CanvasText; }
+  .orbit-chip::after { display: none; }
+  /* Masked icons paint with their background, which forced colors would turn into Canvas. */
+  .orbit-chip::before, .orbit-pause::before { forced-color-adjust: none; background: CanvasText; }
+}
 /* Cards: on the home page, the elements and the tools, and at the build page's foot, where else a
    package plays and how it went; drawn as the build page's steps are. Three to a row on a wide
    screen, two on a tablet, one on a phone; each an <article> as tall as its row, its title an h2
@@ -799,6 +1044,13 @@ tbody th a:hover code { text-decoration: underline; }
 .icon-school { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z'/%3E%3Cpath d='M6 11.3V16c3.5 2.6 8.5 2.6 12 0v-4.7M22 9.5V15'/%3E%3C/svg%3E"); }
 .icon-ai { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4.5Q11 11 17.5 12 11 13 10 19.5 9 13 2.5 12 9 11 10 4.5Z'/%3E%3Cpath d='M19 2.5v4M17 4.5h4'/%3E%3C/svg%3E"); }
 .icon-chat { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z'/%3E%3Cpath d='m9 10.5 2 2 4-4'/%3E%3C/svg%3E"); }
+/* The home page's orbit: its chips' icons, with the build page's own for AI. */
+.icon-pdf { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E"); }
+.icon-play { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2.5'/%3E%3Cpath d='m10 9 5 3-5 3V9Z'/%3E%3C/svg%3E"); }
+.icon-package { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 8.5 4.75v8.5L12 21l-8.5-4.75v-8.5L12 3Z'/%3E%3Cpath d='M3.5 7.75 12 12.5l8.5-4.75M12 12.5V21'/%3E%3C/svg%3E"); }
+.icon-install { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v10m0 0 4-4m-4 4-4-4M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17'/%3E%3C/svg%3E"); }
+.icon-code { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14'/%3E%3C/svg%3E"); }
+.icon-terminal { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2.5'/%3E%3Cpath d='m7 9.5 3 2.5-3 2.5M12.5 15H17'/%3E%3C/svg%3E"); }
 
 /* Make your own: three steps as cards, as many to a row as fit, then the prompt to copy. */
 .how {
