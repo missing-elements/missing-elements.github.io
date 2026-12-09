@@ -603,6 +603,7 @@ tbody th a:hover code { text-decoration: underline; }
 .orbit {
   --size: min(100cqi, 34rem);
   --chip: clamp(2.5rem, var(--size) * 0.11, 3.5rem);
+  --line-strong: var(--text);
   position: relative;
   inline-size: var(--size);
   block-size: calc(var(--size) * 0.8);
@@ -757,12 +758,13 @@ tbody th a:hover code { text-decoration: underline; }
   transition: opacity 0.15s;
 }
 .orbit-body:is(:hover, :focus-visible) .orbit-label { opacity: 1; }
-/* A ring under the pointer, or with the keyboard on one of its links, stands out: its line
-   drawn strong, and the other ring's line and links faint. */
-.orbit:has(.g1:hover, .g1 :focus-visible) .g1 .orbit-line,
-.orbit:has(.g2:hover, .g2 :focus-visible) .g2 .orbit-line { stroke: var(--text); stroke-width: 2.5px; }
-.orbit:has(.g1:hover, .g1 :focus-visible) .g2 :is(.orbit-line, .orbit-body),
-.orbit:has(.g2:hover, .g2 :focus-visible) .g1 :is(.orbit-line, .orbit-body) { opacity: 0.3; }
+/* A ring with the keyboard on one of its links, or else the ring under the pointer, stands out:
+   its line drawn strong, and the other ring's line and links faint. The keyboard's wins, so the
+   link it is on is never made faint by a pointer left over the other ring. */
+:is(.orbit:has(.g1 .orbit-body:focus-visible), .orbit:not(:has(.orbit-body:focus-visible)):has(.g1:hover)) .g1 .orbit-line,
+:is(.orbit:has(.g2 .orbit-body:focus-visible), .orbit:not(:has(.orbit-body:focus-visible)):has(.g2:hover)) .g2 .orbit-line { stroke: var(--line-strong); stroke-width: 2.5px; }
+:is(.orbit:has(.g1 .orbit-body:focus-visible), .orbit:not(:has(.orbit-body:focus-visible)):has(.g1:hover)) .g2 :is(.orbit-line, .orbit-body),
+:is(.orbit:has(.g2 .orbit-body:focus-visible), .orbit:not(:has(.orbit-body:focus-visible)):has(.g2:hover)) .g1 :is(.orbit-line, .orbit-body) { opacity: 0.3; }
 /* The one control: a checkbox drawn as a round button, which stops the orbit while it is checked.
    Shown only where the orbit moves. */
 .orbit-pause {
@@ -814,9 +816,8 @@ tbody th a:hover code { text-decoration: underline; }
   50.01%, 100% { transform: translateY(calc(-100% - var(--chip) - 1.2rem)); }
 }
 @media (forced-colors: active) {
+  .orbit { --line-strong: Highlight; }
   .orbit-line { stroke: CanvasText; }
-  .orbit:has(.g1:hover, .g1 :focus-visible) .g1 .orbit-line,
-  .orbit:has(.g2:hover, .g2 :focus-visible) .g2 .orbit-line { stroke: Highlight; }
   .orbit-chip { border: 1px solid CanvasText; }
   .orbit-chip::after { display: none; }
   /* Masked icons paint with their background, which forced colors would turn into Canvas. */
