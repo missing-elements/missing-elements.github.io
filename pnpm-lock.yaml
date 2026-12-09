@@ -10,19 +10,19 @@ importers:
     dependencies:
       '@missing-elements/h5p-author':
         specifier: 1.4.2
-        version: 1.4.2(@missing-elements/h5p-runtime@1.0.4)
+        version: 1.4.2(@missing-elements/h5p-runtime@1.0.6)
       '@missing-elements/h5p-libraries':
         specifier: 1.1.2
         version: 1.1.2
       '@missing-elements/h5p-mcp-app':
         specifier: 0.5.0
-        version: 0.5.0(@missing-elements/h5p-runtime@1.0.4)
+        version: 0.5.0(@missing-elements/h5p-runtime@1.0.6)
       '@missing-elements/h5p-offline-player':
         specifier: 2.0.1
-        version: 2.0.1(@missing-elements/h5p-runtime@1.0.4)
+        version: 2.0.1(@missing-elements/h5p-runtime@1.0.6)
       '@missing-elements/h5p-runtime':
-        specifier: 1.0.4
-        version: 1.0.4
+        specifier: 1.0.6
+        version: 1.0.6
       '@missing-elements/pdfjs-viewer':
         specifier: 4.6.1
         version: 4.6.1
@@ -128,8 +128,8 @@ packages:
       '@missing-elements/h5p-runtime':
         optional: true
 
-  '@missing-elements/h5p-runtime@1.0.4':
-    resolution: {integrity: sha512-r/VFYTUtXCwnaf3Gh8tpVb36stbMCWLk7ga842qvUsv7Ej9ns0koovtkjyI4suEfztOikH1CVhFEDvGFM/QtpA==}
+  '@missing-elements/h5p-runtime@1.0.6':
+    resolution: {integrity: sha512-F4n5wA2cQK5gS3XJFJeWHE6i/krTZqCBu5s6ppsBGgObDEANDfqkNVgCbpFAkOCZFEUvG9zFiFbOB4G5seUeow==}
     engines: {node: '>=20'}
 
   '@missing-elements/h5p-verify@2.0.1':
@@ -1139,11 +1139,11 @@ snapshots:
       junk: 3.1.0
       slash: 3.0.0
 
-  '@missing-elements/h5p-author@1.4.2(@missing-elements/h5p-runtime@1.0.4)':
+  '@missing-elements/h5p-author@1.4.2(@missing-elements/h5p-runtime@1.0.6)':
     dependencies:
       '@missing-elements/h5p-libraries': 1.1.2
       '@missing-elements/h5p-normalize': 1.5.1
-      '@missing-elements/h5p-offline-player': 2.0.1(@missing-elements/h5p-runtime@1.0.4)
+      '@missing-elements/h5p-offline-player': 2.0.1(@missing-elements/h5p-runtime@1.0.6)
       '@zip.js/zip.js': 2.25.1
       zod: 4.6.7
     transitivePeerDependencies:
@@ -1151,18 +1151,18 @@ snapshots:
 
   '@missing-elements/h5p-libraries@1.1.2': {}
 
-  '@missing-elements/h5p-mcp-app@0.5.0(@missing-elements/h5p-runtime@1.0.4)':
+  '@missing-elements/h5p-mcp-app@0.5.0(@missing-elements/h5p-runtime@1.0.6)':
     dependencies:
-      '@missing-elements/h5p-author': 1.4.2(@missing-elements/h5p-runtime@1.0.4)
-      '@missing-elements/h5p-mcp': 0.13.0(@missing-elements/h5p-runtime@1.0.4)
+      '@missing-elements/h5p-author': 1.4.2(@missing-elements/h5p-runtime@1.0.6)
+      '@missing-elements/h5p-mcp': 0.13.0(@missing-elements/h5p-runtime@1.0.6)
       '@modelcontextprotocol/server': 2.4.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
 
-  '@missing-elements/h5p-mcp@0.13.0(@missing-elements/h5p-runtime@1.0.4)':
+  '@missing-elements/h5p-mcp@0.13.0(@missing-elements/h5p-runtime@1.0.6)':
     dependencies:
-      '@missing-elements/h5p-author': 1.4.2(@missing-elements/h5p-runtime@1.0.4)
+      '@missing-elements/h5p-author': 1.4.2(@missing-elements/h5p-runtime@1.0.6)
       '@missing-elements/h5p-verify': 2.0.1
       '@modelcontextprotocol/server': 2.4.0
       zod: 4.6.7
@@ -1173,18 +1173,18 @@ snapshots:
     dependencies:
       '@zip.js/zip.js': 2.25.1
 
-  '@missing-elements/h5p-offline-player@2.0.1(@missing-elements/h5p-runtime@1.0.4)':
+  '@missing-elements/h5p-offline-player@2.0.1(@missing-elements/h5p-runtime@1.0.6)':
     dependencies:
       '@zip.js/zip.js': 2.25.1
     optionalDependencies:
-      '@missing-elements/h5p-runtime': 1.0.4
+      '@missing-elements/h5p-runtime': 1.0.6
 
-  '@missing-elements/h5p-runtime@1.0.4': {}
+  '@missing-elements/h5p-runtime@1.0.6': {}
 
   '@missing-elements/h5p-verify@2.0.1':
     dependencies:
-      '@missing-elements/h5p-offline-player': 2.0.1(@missing-elements/h5p-runtime@1.0.4)
-      '@missing-elements/h5p-runtime': 1.0.4
+      '@missing-elements/h5p-offline-player': 2.0.1(@missing-elements/h5p-runtime@1.0.6)
+      '@missing-elements/h5p-runtime': 1.0.6
       playwright-core: 1.65.2
 
   '@missing-elements/pdfjs-viewer@4.6.1':
