@@ -24,7 +24,7 @@
     "@missing-elements/h5p-libraries": "1.1.2",
     "@missing-elements/h5p-mcp-app": "0.5.5",
     "@missing-elements/h5p-offline-player": "2.0.1",
-    "@missing-elements/h5p-runtime": "1.0.4",
+    "@missing-elements/h5p-runtime": "1.0.6",
     "@missing-elements/pdfjs-viewer": "4.6.1",
     "@zip.js/zip.js": "2.25.1"
   }
