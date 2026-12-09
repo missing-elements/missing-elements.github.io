@@ -11,7 +11,7 @@ description: Elements the web platform is missing, as web components you host yo
     which may list them apart from the card: "Open, H5P to SCORM". -#}
 <main class="home" id="main">
   <section class="hero" aria-labelledby="page-title">
-    <div class="wrap">
+    <div class="wrap hero-split">
       <div class="hero-words">
         <h1 id="page-title">Elements the web platform is missing, and tools built on them</h1>
         <p class="lead">
@@ -21,6 +21,32 @@ description: Elements the web platform is missing, as web components you host yo
         </p>
         <div class="hero-actions">
           <a class="button button-large button-support" href="{{ site.support }}">Support development</a>
+        </div>
+      </div>
+      {#- The orbit: the logo with what the cards below list going round it, the elements on the
+          near ring and the tools on the far one, each a link to where its card's title goes. It
+          is drawn and moved by site.css alone. A ring's line is drawn under everything that
+          orbits, apart from the list it belongs to, so the two share a class: g1, g2. -#}
+      {%- set rings = [
+        { name: "Web components", items: site.elements },
+        { name: "Tools", items: site.tools }
+      ] %}
+      <div class="hero-art">
+        <div class="orbit" role="group" aria-label="What Missing Elements makes">
+          {%- for ring in rings %}
+          <svg class="orbit-track g{{ loop.index }}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="orbit-reach" cx="50" cy="50" r="50"/><circle class="orbit-line" cx="50" cy="50" r="50"/></svg>
+          {%- endfor %}
+          <div class="orbit-space">
+            <img class="orbit-core" src="/assets/logo.svg" alt="" width="200" height="200">
+            {%- for ring in rings %}
+            <ul class="orbit-ring g{{ loop.index }}" role="list" aria-label="{{ ring.name }}">
+              {%- for item in ring.items %}
+              <li><a class="orbit-body" href="{{ item.docs or item.links[0].href }}"><span class="orbit-chip icon-{{ item.icon }}"></span><span class="orbit-label">{{ item.name }}</span></a></li>
+              {%- endfor %}
+            </ul>
+            {%- endfor %}
+          </div>
+          <input class="orbit-pause" type="checkbox" aria-label="Pause the orbit">
         </div>
       </div>
     </div>

@@ -37,9 +37,11 @@ export default {
   googleSiteVerification: "_z8PPC9AkWc2rKheTsM0kGmM6UA6FLfgMf0aRxDzULU",
   // The web components, on the home page with their element's tag, and in its footer by their npm
   // package and their issues. `docs` is where each is shown working, named by `docsText`.
+  // `icon` is the glyph each takes in the home page's orbit, as the tools' is (site.css, `.icon-*`).
   elements: [
     {
       name: "pdfjs-viewer",
+      icon: "pdf",
       tag: "pdfjs-viewer-element",
       package: "@missing-elements/pdfjs-viewer",
       description: "Views and edits PDF files in Firefox's PDF.js viewer, in an isolated iframe, with no runtime dependencies.",
@@ -49,6 +51,7 @@ export default {
     },
     {
       name: "h5p-offline-player",
+      icon: "play",
       tag: "h5p-player",
       package: "@missing-elements/h5p-offline-player",
       description: "Plays .h5p files from your own URLs or from disk with no H5P server, offline too, and reports results as xAPI, cmi5 or SCORM.",
@@ -62,6 +65,7 @@ export default {
   tools: [
     {
       name: "Build an H5P activity with AI",
+      icon: "ai",
       description: "Describe a lesson to ChatGPT, Claude or Grok and get an H5P activity, from a quiz to a branching scenario: play it, and download a .h5p file for Moodle or any other H5P site.",
       links: [
         { text: "Open", href: "/h5p/build/" },
@@ -71,6 +75,7 @@ export default {
     },
     {
       name: "H5P to SCORM",
+      icon: "package",
       description: "Turns a .h5p file into a SCORM zip that an LMS plays and grades, in your browser.",
       links: [
         { text: "Open", href: "https://h5p-offline-player.vercel.app/demo/scorm.html" },
@@ -79,6 +84,7 @@ export default {
     },
     {
       name: "H5P Offline Player",
+      icon: "install",
       description: "An app you install from the browser that plays .h5p files with no network.",
       links: [
         { text: "Open", href: "https://h5p-offline-player.vercel.app/app/" },
@@ -87,6 +93,7 @@ export default {
     },
     {
       name: "H5P Preview",
+      icon: "code",
       description: "Plays .h5p files in VS Code, Cursor and VSCodium: offline, and nothing leaves your computer.",
       links: [
         { text: "VS Code Marketplace", href: "https://marketplace.visualstudio.com/items?itemName=MissingElements.h5p-preview" },
@@ -96,6 +103,7 @@ export default {
     },
     {
       name: "H5P skills for AI agents",
+      icon: "terminal",
       description: "Five skills for Claude Code and other agents: H5P from a prompt, a check that it plays, a SCORM zip, H5P on your site, and video that streams.",
       links: [
         { text: "Install", href: "https://skills.sh/missing-elements/h5p-offline-player" },
