@@ -15,8 +15,8 @@ importers:
         specifier: 1.1.2
         version: 1.1.2
       '@missing-elements/h5p-mcp-app':
-        specifier: 0.5.0
-        version: 0.5.0(@missing-elements/h5p-runtime@1.0.4)
+        specifier: 0.5.5
+        version: 0.5.5(@missing-elements/h5p-runtime@1.0.4)
       '@missing-elements/h5p-offline-player':
         specifier: 2.0.1
         version: 2.0.1(@missing-elements/h5p-runtime@1.0.4)
@@ -104,13 +104,13 @@ packages:
     resolution: {integrity: sha512-xbdSexAyD4Hnmrr2dusYol29Ri9KheheYNmxfcCz5REw/dyfYC54X/LL1+Brcw6eeui/Y8cDmR67BPRDhDCQbQ==}
     engines: {node: '>=20'}
 
-  '@missing-elements/h5p-mcp-app@0.5.0':
-    resolution: {integrity: sha512-hHwxP0vfNMKA8YC4CSLVmTEfddpFVj1jItuReDhfo00epnbAG+I7AZoD4+Kj9sooyGkJfmjLnHW2YSl7ZnOWMg==}
+  '@missing-elements/h5p-mcp-app@0.5.5':
+    resolution: {integrity: sha512-XLmMCpq+QGpXl1AXKpya0J0Qqb7ETjt8MPziDxF+uJgG40fWge49ymGmKHfGn1s2u+P5jHsng91JfiJO7/P1kA==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@missing-elements/h5p-mcp@0.13.0':
-    resolution: {integrity: sha512-YHJVnM4IG/lkBCcKk/LCLllO3EO0abzCDyTYY7YzhIeEkXQGU5AwGFNl4wjFeM5o36btzCPO/zt1wQAXd57R+A==}
+  '@missing-elements/h5p-mcp@0.13.1':
+    resolution: {integrity: sha512-HA+FqqzXNKFxHHx6VsArpUkIT1Y18gm7BTW2jQzQtqf9nAv5oU/xlmWW/0A5OdKhmABVnj/IWeetbI4sRjQx7w==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -140,12 +140,12 @@ packages:
   '@missing-elements/pdfjs-viewer@4.6.1':
     resolution: {integrity: sha512-sG1tCjxFNguNzzE5ANpP8oXEpcLid9I+Ro0/T4rtYKSDkdd3yo5L/uRKfCYbTxXgfe27DjQjUAtBfOqOskcwGQ==}
 
-  '@modelcontextprotocol/core@2.4.0':
-    resolution: {integrity: sha512-z8QBKqdfXLPzkLQuG4xp8hrVEMm1PZ1IgxMN2sMbJiFiAKOWXnAzogXn2W4aqIBlP1ea6U5yiqVquvUNM1Cj6Q==}
+  '@modelcontextprotocol/core@2.5.0':
+    resolution: {integrity: sha512-rnEcZtyZm/TLb0jmeeHpq4vRGFqUWjwx/6Jrlp3Bd41xAIDD6V27h8E+551bI6NjRIBybN74dUA5rWdKlKeD4A==}
     engines: {node: '>=20'}
 
-  '@modelcontextprotocol/server@2.4.0':
-    resolution: {integrity: sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q==}
+  '@modelcontextprotocol/server@2.5.0':
+    resolution: {integrity: sha512-+dFfxiExDbgLF9rvHgEHbgXUwtl2aGjHNcnPZpnlakm8CSqGj6a47tOJhHAvyk2dwiwZurvtszEtmfrfn3iI5g==}
     engines: {node: '>=20'}
 
   '@napi-rs/canvas-android-arm64@1.0.13':
@@ -217,6 +217,10 @@ packages:
   '@napi-rs/canvas@1.0.13':
     resolution: {integrity: sha512-b87ugZpQ5ViwqVBkjervxpwa0GmJPsKHLBNoZN6GpjWeHzTbDUGryriq+2DYW2XbB+xCqSIINQysC0/I87nPbw==}
     engines: {node: '>= 10'}
+
+  '@opentelemetry/api@1.9.1':
+    resolution: {integrity: sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q==}
+    engines: {node: '>=8.0.0'}
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
@@ -1151,20 +1155,20 @@ snapshots:
 
   '@missing-elements/h5p-libraries@1.1.2': {}
 
-  '@missing-elements/h5p-mcp-app@0.5.0(@missing-elements/h5p-runtime@1.0.4)':
+  '@missing-elements/h5p-mcp-app@0.5.5(@missing-elements/h5p-runtime@1.0.4)':
     dependencies:
       '@missing-elements/h5p-author': 1.4.2(@missing-elements/h5p-runtime@1.0.4)
-      '@missing-elements/h5p-mcp': 0.13.0(@missing-elements/h5p-runtime@1.0.4)
-      '@modelcontextprotocol/server': 2.4.0
+      '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.4)
+      '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
 
-  '@missing-elements/h5p-mcp@0.13.0(@missing-elements/h5p-runtime@1.0.4)':
+  '@missing-elements/h5p-mcp@0.13.1(@missing-elements/h5p-runtime@1.0.4)':
     dependencies:
       '@missing-elements/h5p-author': 1.4.2(@missing-elements/h5p-runtime@1.0.4)
       '@missing-elements/h5p-verify': 2.0.1
-      '@modelcontextprotocol/server': 2.4.0
+      '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1191,13 +1195,14 @@ snapshots:
     dependencies:
       pdfjs-dist: 6.5.438
 
-  '@modelcontextprotocol/core@2.4.0':
+  '@modelcontextprotocol/core@2.5.0':
     dependencies:
       zod: 4.6.7
 
-  '@modelcontextprotocol/server@2.4.0':
+  '@modelcontextprotocol/server@2.5.0':
     dependencies:
-      '@modelcontextprotocol/core': 2.4.0
+      '@modelcontextprotocol/core': 2.5.0
+      '@opentelemetry/api': 1.9.1
       zod: 4.6.7
 
   '@napi-rs/canvas-android-arm64@1.0.13':
@@ -1247,6 +1252,8 @@ snapshots:
       '@napi-rs/canvas-win32-arm64-msvc': 1.0.13
       '@napi-rs/canvas-win32-x64-msvc': 1.0.13
     optional: true
+
+  '@opentelemetry/api@1.9.1': {}
 
   '@oxc-project/types@0.160.0': {}
 
