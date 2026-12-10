@@ -602,7 +602,7 @@ tbody th a:hover code { text-decoration: underline; }
    an <li>): either flattens it, and the depth is lost. They are set on the links and the lines. */
 .orbit {
   --size: min(100cqi, 34rem);
-  --chip: clamp(2.5rem, var(--size) * 0.11, 3.5rem);
+  --chip: clamp(1.5rem, var(--size) * 0.094, 2rem);
   --line-strong: var(--text);
   position: relative;
   inline-size: var(--size);
