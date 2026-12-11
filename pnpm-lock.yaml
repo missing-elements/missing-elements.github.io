@@ -15,8 +15,8 @@ importers:
         specifier: 1.1.3
         version: 1.1.3
       '@missing-elements/h5p-mcp-app':
-        specifier: 0.5.5
-        version: 0.5.5(@missing-elements/h5p-runtime@1.0.6)
+        specifier: 0.5.6
+        version: 0.5.6(@missing-elements/h5p-runtime@1.0.6)
       '@missing-elements/h5p-offline-player':
         specifier: 2.0.1
         version: 2.0.1(@missing-elements/h5p-runtime@1.0.6)
@@ -100,6 +100,11 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
+  '@missing-elements/h5p-author@1.4.3':
+    resolution: {integrity: sha512-IpOu8PxGMgTFVMqTXK0/K7zYR9Wp3r5R1cug5I2IIlwsahsNzy/r9+BiFGDhLDe9CS3WFIvQ8e3Q+bcb7Fl7JQ==}
+    engines: {node: '>=22'}
+    hasBin: true
+
   '@missing-elements/h5p-libraries@1.1.2':
     resolution: {integrity: sha512-xbdSexAyD4Hnmrr2dusYol29Ri9KheheYNmxfcCz5REw/dyfYC54X/LL1+Brcw6eeui/Y8cDmR67BPRDhDCQbQ==}
     engines: {node: '>=20'}
@@ -108,8 +113,8 @@ packages:
     resolution: {integrity: sha512-tph4F0lqZJFcDqQZP63l1WZKXzLheU9+mvmHKoGJsSFbfUdyvusTXN5pG2PBSZf5UW0dwZ1rA5Omw6I8ARInvQ==}
     engines: {node: '>=20'}
 
-  '@missing-elements/h5p-mcp-app@0.5.5':
-    resolution: {integrity: sha512-XLmMCpq+QGpXl1AXKpya0J0Qqb7ETjt8MPziDxF+uJgG40fWge49ymGmKHfGn1s2u+P5jHsng91JfiJO7/P1kA==}
+  '@missing-elements/h5p-mcp-app@0.5.6':
+    resolution: {integrity: sha512-7Iz87AvjzbQ/VeO1yhnlASDlf/t0qlRIWFW2QeE9kd0xA6ejdOcwdnHWL7qEN6lOA+okch1ppY4hEvC9SFNF8w==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -123,8 +128,22 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
+  '@missing-elements/h5p-normalize@1.5.2':
+    resolution: {integrity: sha512-jw11a9897SCrrkE0YsIb83DcUtzNrJVl42q3629+dy/L75Olv2s4jhVXKyuK4ofXvy2kmw6R59NJmxX/GkH5MQ==}
+    engines: {node: '>=22'}
+    hasBin: true
+
   '@missing-elements/h5p-offline-player@2.0.1':
     resolution: {integrity: sha512-3Hal7U6TolsTARbgB+AVu8KAbcUNRNXskod3gcBQqeNo5+B4rSOsUhzgsDZDOu2HGX7yFYXFDpPKRC0zaqG1xQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@missing-elements/h5p-runtime': ^1.0.0
+    peerDependenciesMeta:
+      '@missing-elements/h5p-runtime':
+        optional: true
+
+  '@missing-elements/h5p-offline-player@2.0.2':
+    resolution: {integrity: sha512-5Y++Fz/Km+a8/ApEoW8iSWAlvCBeLMjwYgQW+3GB4231V3gwreZ46XkO2G7Y+IEkKLFc76cCkyyAKDcwMpRvVA==}
     engines: {node: '>=20'}
     peerDependencies:
       '@missing-elements/h5p-runtime': ^1.0.0
@@ -136,20 +155,24 @@ packages:
     resolution: {integrity: sha512-F4n5wA2cQK5gS3XJFJeWHE6i/krTZqCBu5s6ppsBGgObDEANDfqkNVgCbpFAkOCZFEUvG9zFiFbOB4G5seUeow==}
     engines: {node: '>=20'}
 
-  '@missing-elements/h5p-verify@2.0.1':
-    resolution: {integrity: sha512-rGCsRviJRm+Ad+NZ4d8OBMBV+nXU4affBoehjgrt9EDjdlZCvQQvJEU+G8oLOQFHzYYfPuhglAuHgxB2fbxfHA==}
+  '@missing-elements/h5p-runtime@1.0.7':
+    resolution: {integrity: sha512-EYTuq2feW1dCgV4waS7aWGSVwRJTxvQzmVNrdio1HLobNvXiNNHUC1Y4LB59WLwBhSGp+x1+j2ijboBkDqcs/A==}
+    engines: {node: '>=20'}
+
+  '@missing-elements/h5p-verify@2.0.2':
+    resolution: {integrity: sha512-Nx02Wg/af7+bHF02lo4TrSYb83a7+poIpwyVPJKt5ar9AySevV1nxZXItwwauaGDfty3mpVOpX+zmUnPLjVbng==}
     engines: {node: '>=22'}
     hasBin: true
 
   '@missing-elements/pdfjs-viewer@4.6.1':
     resolution: {integrity: sha512-sG1tCjxFNguNzzE5ANpP8oXEpcLid9I+Ro0/T4rtYKSDkdd3yo5L/uRKfCYbTxXgfe27DjQjUAtBfOqOskcwGQ==}
 
-  '@modelcontextprotocol/core@2.4.0':
-    resolution: {integrity: sha512-z8QBKqdfXLPzkLQuG4xp8hrVEMm1PZ1IgxMN2sMbJiFiAKOWXnAzogXn2W4aqIBlP1ea6U5yiqVquvUNM1Cj6Q==}
+  '@modelcontextprotocol/core@2.5.0':
+    resolution: {integrity: sha512-rnEcZtyZm/TLb0jmeeHpq4vRGFqUWjwx/6Jrlp3Bd41xAIDD6V27h8E+551bI6NjRIBybN74dUA5rWdKlKeD4A==}
     engines: {node: '>=20'}
 
-  '@modelcontextprotocol/server@2.4.0':
-    resolution: {integrity: sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q==}
+  '@modelcontextprotocol/server@2.5.0':
+    resolution: {integrity: sha512-+dFfxiExDbgLF9rvHgEHbgXUwtl2aGjHNcnPZpnlakm8CSqGj6a47tOJhHAvyk2dwiwZurvtszEtmfrfn3iI5g==}
     engines: {node: '>=20'}
 
   '@napi-rs/canvas-android-arm64@1.0.13':
@@ -221,6 +244,10 @@ packages:
   '@napi-rs/canvas@1.0.13':
     resolution: {integrity: sha512-b87ugZpQ5ViwqVBkjervxpwa0GmJPsKHLBNoZN6GpjWeHzTbDUGryriq+2DYW2XbB+xCqSIINQysC0/I87nPbw==}
     engines: {node: '>= 10'}
+
+  '@opentelemetry/api@1.9.1':
+    resolution: {integrity: sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q==}
+    engines: {node: '>=8.0.0'}
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
@@ -846,8 +873,8 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
-  playwright-core@1.65.2:
-    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+  playwright-core@1.66.0:
+    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -1153,15 +1180,25 @@ snapshots:
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
 
+  '@missing-elements/h5p-author@1.4.3(@missing-elements/h5p-runtime@1.0.6)':
+    dependencies:
+      '@missing-elements/h5p-libraries': 1.1.3
+      '@missing-elements/h5p-normalize': 1.5.2
+      '@missing-elements/h5p-offline-player': 2.0.2(@missing-elements/h5p-runtime@1.0.6)
+      '@zip.js/zip.js': 2.25.1
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@missing-elements/h5p-runtime'
+
   '@missing-elements/h5p-libraries@1.1.2': {}
 
   '@missing-elements/h5p-libraries@1.1.3': {}
 
-  '@missing-elements/h5p-mcp-app@0.5.5(@missing-elements/h5p-runtime@1.0.6)':
+  '@missing-elements/h5p-mcp-app@0.5.6(@missing-elements/h5p-runtime@1.0.6)':
     dependencies:
-      '@missing-elements/h5p-author': 1.4.2(@missing-elements/h5p-runtime@1.0.6)
+      '@missing-elements/h5p-author': 1.4.3(@missing-elements/h5p-runtime@1.0.6)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.6)
-      '@modelcontextprotocol/server': 2.4.0
+      '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1169,13 +1206,17 @@ snapshots:
   '@missing-elements/h5p-mcp@0.13.1(@missing-elements/h5p-runtime@1.0.6)':
     dependencies:
       '@missing-elements/h5p-author': 1.4.2(@missing-elements/h5p-runtime@1.0.6)
-      '@missing-elements/h5p-verify': 2.0.1
-      '@modelcontextprotocol/server': 2.4.0
+      '@missing-elements/h5p-verify': 2.0.2
+      '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
 
   '@missing-elements/h5p-normalize@1.5.1':
+    dependencies:
+      '@zip.js/zip.js': 2.25.1
+
+  '@missing-elements/h5p-normalize@1.5.2':
     dependencies:
       '@zip.js/zip.js': 2.25.1
 
@@ -1185,25 +1226,40 @@ snapshots:
     optionalDependencies:
       '@missing-elements/h5p-runtime': 1.0.6
 
+  '@missing-elements/h5p-offline-player@2.0.2(@missing-elements/h5p-runtime@1.0.6)':
+    dependencies:
+      '@zip.js/zip.js': 2.25.1
+    optionalDependencies:
+      '@missing-elements/h5p-runtime': 1.0.6
+
+  '@missing-elements/h5p-offline-player@2.0.2(@missing-elements/h5p-runtime@1.0.7)':
+    dependencies:
+      '@zip.js/zip.js': 2.25.1
+    optionalDependencies:
+      '@missing-elements/h5p-runtime': 1.0.7
+
   '@missing-elements/h5p-runtime@1.0.6': {}
 
-  '@missing-elements/h5p-verify@2.0.1':
+  '@missing-elements/h5p-runtime@1.0.7': {}
+
+  '@missing-elements/h5p-verify@2.0.2':
     dependencies:
-      '@missing-elements/h5p-offline-player': 2.0.1(@missing-elements/h5p-runtime@1.0.6)
-      '@missing-elements/h5p-runtime': 1.0.6
-      playwright-core: 1.65.2
+      '@missing-elements/h5p-offline-player': 2.0.2(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-runtime': 1.0.7
+      playwright-core: 1.66.0
 
   '@missing-elements/pdfjs-viewer@4.6.1':
     dependencies:
       pdfjs-dist: 6.5.438
 
-  '@modelcontextprotocol/core@2.4.0':
+  '@modelcontextprotocol/core@2.5.0':
     dependencies:
       zod: 4.6.7
 
-  '@modelcontextprotocol/server@2.4.0':
+  '@modelcontextprotocol/server@2.5.0':
     dependencies:
-      '@modelcontextprotocol/core': 2.4.0
+      '@modelcontextprotocol/core': 2.5.0
+      '@opentelemetry/api': 1.9.1
       zod: 4.6.7
 
   '@napi-rs/canvas-android-arm64@1.0.13':
@@ -1253,6 +1309,8 @@ snapshots:
       '@napi-rs/canvas-win32-arm64-msvc': 1.0.13
       '@napi-rs/canvas-win32-x64-msvc': 1.0.13
     optional: true
+
+  '@opentelemetry/api@1.9.1': {}
 
   '@oxc-project/types@0.160.0': {}
 
@@ -1683,7 +1741,7 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  playwright-core@1.65.2: {}
+  playwright-core@1.66.0: {}
 
   please-upgrade-node@3.2.0:
     dependencies:
